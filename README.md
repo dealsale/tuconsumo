@@ -28,6 +28,10 @@ assets/video/           → videos propios de Willy (opcional)
 assets/audio/           → audios de Willy (ElevenLabs), usados mientras llegan los videos
 ```
 
+Al cambiar CSS o JS, sube el número `?v=AAAAMMDD` de las etiquetas `<link>`/`<script>` en los `.html`
+(y el `?v=` de los audios en `config.js` si reemplazas un audio): así los navegadores descargan la versión nueva
+en lugar de usar la que tienen guardada.
+
 Es un sitio estático: se puede publicar tal cual en Netlify, Vercel, GitHub Pages, cPanel o
 cualquier hosting. Para probarlo localmente: `python3 -m http.server` y abrir http://localhost:8000.
 
