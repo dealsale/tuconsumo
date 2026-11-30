@@ -216,7 +216,11 @@
     wChap.textContent = String(i + 1).padStart(2, "0") + " · " + ch.dataset.title;
     const key = chapterVideoKey(ch);
     wVideo.classList.toggle("is-hidden", !key);
-    if (key) wVideo.dataset.video = key;
+    if (key) {
+      wVideo.dataset.video = key;
+      const v = (CFG.videos || {})[key];
+      wVideo.textContent = v && !v.src && v.audio ? "🎧 Escuchar a Willy" : "▶ Ver video";
+    }
     const text = ch.dataset.willy || "";
     if (!force && i > 0) autoShow(text);
     if (dock.classList.contains("is-open")) typeInto(wText, text, 16);
@@ -579,6 +583,11 @@
      ------------------------------------------------------------------ */
   const VIDEOS = CFG.videos || {};
   const POSTER = asset("assets/img/willy-hero.webp");
+  // Textos que dicen "video" y cambian a "audio" mientras ese espacio solo tiene audio
+  $$("[data-av]").forEach((el) => {
+    const v = VIDEOS[el.dataset.av];
+    if (v && !v.src && v.audio && el.dataset.avAudio) el.textContent = el.dataset.avAudio;
+  });
   $$(".video-slot[data-video]").forEach((slot) => {
     const key = slot.dataset.video, v = VIDEOS[key] || { title: "Video de Willy" };
     const isAudio = !v.src && !!v.audio, ready = !!v.src || isAudio;
