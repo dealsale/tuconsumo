@@ -30,14 +30,15 @@ window.TC_CONFIG = {
      `audio`: TEMPORAL (voz "El Faraon", ElevenLabs). Mientras `src` esté vacío se reproduce este audio de
      Willy; en cuanto pongas el video en `src`, se muestra el video.        */
   videos: {
-    // Video anterior (voz distinta): src: "assets/video/bienvenida.mp4", ratio: 0.865
-    bienvenida:  { src: "", audio: "assets/audio/bienvenida.mp3?v=2", poster: "assets/img/poster-bienvenida.jpg", title: "Willy te da la bienvenida", duration: "0:35" },
-    ecosistema:  { src: "", audio: "assets/audio/ecosistema.mp3?v=2",   title: "¿Qué es TuConsumo?",               duration: "0:44" },
-    comoFunciona:{ src: "", audio: "assets/audio/comoFunciona.mp3?v=2", title: "Compra, usa, comparte y gana",     duration: "0:48" },
-    comunidad:   { src: "", audio: "assets/audio/comunidad.mp3?v=2",    title: "Tu comunidad de 5 capas",          duration: "0:53" },
+    // Videos 16:9 de Willy con la voz "El Faraon" (HeyGen Avatar 6 Turbo vía ElevenLabs).
+    // Pendientes con otra cuenta: puntos, calculadora y registro (siguen con audio mientras tanto).
+    bienvenida:  { src: "assets/video/bienvenida.mp4?v=3",   audio: "assets/audio/bienvenida.mp3?v=2",   poster: "assets/img/poster-willy.jpg", title: "Willy te da la bienvenida", duration: "0:35" },
+    ecosistema:  { src: "assets/video/ecosistema.mp4?v=3",   audio: "assets/audio/ecosistema.mp3?v=2",   poster: "assets/img/poster-willy.jpg", title: "¿Qué es TuConsumo?",               duration: "0:44" },
+    comoFunciona:{ src: "assets/video/comoFunciona.mp4?v=3", audio: "assets/audio/comoFunciona.mp3?v=2", poster: "assets/img/poster-willy.jpg", title: "Compra, usa, comparte y gana",     duration: "0:48" },
+    comunidad:   { src: "assets/video/comunidad.mp4?v=3",    audio: "assets/audio/comunidad.mp3?v=2",    poster: "assets/img/poster-willy.jpg", title: "Tu comunidad de 5 capas",          duration: "0:52" },
     puntos:      { src: "", audio: "assets/audio/puntos.mp3?v=2",       title: "¿De dónde salen los puntos?",      duration: "0:57" },
     calculadora: { src: "", audio: "assets/audio/calculadora.mp3?v=2",  title: "Willy usa la calculadora contigo", duration: "0:48" },
-    billetera:   { src: "", audio: "assets/audio/billetera.mp3?v=2",    title: "Tu billetera: 2% y regla 70/30",  duration: "0:43" },
+    billetera:   { src: "assets/video/billetera.mp4?v=3",    audio: "assets/audio/billetera.mp3?v=2",    poster: "assets/img/poster-willy.jpg", title: "Tu billetera: 2% y regla 70/30",  duration: "0:43" },
     registro:    { src: "", audio: "assets/audio/registro.mp3?v=2",     title: "Regístrate paso a paso",           duration: "0:58" },
     proveedores: { src: "", audio: "assets/audio/proveedores.mp3?v=2",  title: "Vende, fideliza y crece",          duration: "0:50" }
   },
