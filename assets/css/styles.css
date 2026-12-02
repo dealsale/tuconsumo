@@ -524,7 +524,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .faq-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,70px);align-items:start}
 .faq-side{position:sticky;top:110px;display:grid;gap:16px;justify-items:start}
 .faq-side .title{margin:0}
-.faq-side img{width:100%;height:auto;border-radius:var(--r);box-shadow:var(--shadow)}
+.faq-side img{width:100%;height:auto;max-height:min(46vh,440px);object-fit:cover;object-position:50% 22%;border-radius:var(--r);box-shadow:var(--shadow)}
 .faq{display:grid;gap:10px}
 .faq details{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm);overflow:hidden;transition:box-shadow .3s}
 .faq details[open]{box-shadow:var(--shadow)}
@@ -614,7 +614,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   .timeline::before{display:none}
   .calc__result{position:relative;top:0}
   .faq-side{position:static}
-  .faq-side img{max-height:260px;width:100%;object-fit:cover}
+  .faq-side img{max-height:300px;width:100%;object-fit:cover;object-position:50% 25%}
   .prov-stats{grid-template-columns:1fr 1fr}
   /* horizontal: native swipe on touch screens */
   .hscroll{height:auto!important}
