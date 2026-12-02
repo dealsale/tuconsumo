@@ -60,7 +60,7 @@ cualquier hosting. Para probarlo localmente: `python3 -m http.server` y abrir ht
 | 1 | Vende con nosotros | Vende, fideliza y crece; audio/video de Willy; $0 inscripción y mensualidad |
 | 2 | Por qué funciona | Publicidad vs. modelo TuConsumo; simulador de venta (descuento → 40% → puntos) |
 | 3 | Cómo opera | Flujo de 5 pasos, requisitos para publicar, despacho y liquidación |
-| 4 | Vincúlate | 5 pasos, responsabilidades de cada parte, Willy y Lina |
+| 4 | Vincúlate | 5 pasos, responsabilidades de cada parte, Willy y el equipo de soporte |
 | 5 | Preguntas | FAQ de proveedores |
 | 6 | Empieza | Agendar reunión comercial por WhatsApp o correo |
 

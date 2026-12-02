@@ -490,6 +490,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .prov-team{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 clamp(56px,9vh,100px)}
 .prov-team__card{display:flex;gap:18px;align-items:center;padding:18px;border-radius:var(--r-lg);background:linear-gradient(150deg,#ffffff12,#ffffff05);border:1px solid #ffffff1f}
 .prov-team__card img{flex:none;width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:50% 15%;background:#cfe6f5;border:3px solid #ffffff26}
+.prov-team__ic{flex:none;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font-size:2.6rem;line-height:1;background:linear-gradient(135deg,#ff6b5a33,#ffffff10);border:3px solid #ffffff26}
 .prov-team__card small{font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.72rem;color:var(--teal-2)}
 .prov-team__card:last-child small{color:var(--coral-2)}
 .prov-team__card h4{color:#fff;font-size:1.1rem;margin:2px 0 4px}
@@ -508,7 +509,8 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 }
 @media (max-width:640px){
   .prov-ops{grid-template-columns:1fr}
-  .prov-team__card img{width:72px;height:72px}
+  .prov-team__card img,.prov-team__ic{width:72px;height:72px}
+  .prov-team__ic{font-size:2rem}
 }
 
 /* ---------- do / don't ---------- */
