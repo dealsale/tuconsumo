@@ -610,15 +610,24 @@
       return `<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Video de Willy"></iframe>`;
     if ((m = src.match(/vimeo\.com\/(?:video\/)?(\d+)/)))
       return `<iframe src="https://player.vimeo.com/video/${m[1]}?autoplay=1&title=0&byline=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Video de Willy"></iframe>`;
+    // Se devuelve el elemento mismo (no su outerHTML): un <video> con autoplay que se crea y no se
+    // inserta igual se reproduce en segundo plano, y se oía doble y seguía sonando al cerrar.
     const vid = document.createElement("video");
-    vid.src = src; vid.controls = true; vid.autoplay = true; vid.playsInline = true; vid.poster = poster || POSTER; vid.preload = "auto";
-    return vid.outerHTML;
+    vid.controls = true; vid.playsInline = true; vid.preload = "auto"; vid.poster = poster || POSTER;
+    vid.src = src;
+    return vid;
+  }
+  // Detiene y descarga todo lo que esté sonando en el modal antes de vaciarlo
+  function stopMedia() {
+    $$("video, audio", frame).forEach((m) => { m.pause(); m.removeAttribute("src"); m.load(); });
+    frame.innerHTML = "";
   }
   function openVideo(key) {
     const v = VIDEOS[key];
     const isAudio = v && !v.src && !!v.audio;
     if (!v || (!v.src && !isAudio)) { toast("🎬 Willy está grabando este video. ¡Muy pronto lo verás aquí!"); return; }
-    lastFocus = document.activeElement;
+    stopMedia();
+    if (modal.hidden) lastFocus = document.activeElement;
     vTitle.textContent = v.title || "Video de Willy";
     mBox.classList.toggle("is-audio", isAudio);
     mBox.classList.toggle("is-vertical", !isAudio && !!v.vertical && !v.ratio);
@@ -627,15 +636,21 @@
     if (isAudio) {
       frame.innerHTML = `<div class="audio-player"><img src="${asset(v.poster) || POSTER}" alt="Willy"><p>🎧 Escucha a Willy mientras termina de grabar el video</p></div>`;
       const au = document.createElement("audio");
-      au.src = asset(v.audio); au.controls = true; au.autoplay = true; au.preload = "auto";
+      au.controls = true; au.preload = "auto"; au.src = asset(v.audio);
       frame.firstChild.appendChild(au);
-    } else frame.innerHTML = embedFor(asset(v.src), asset(v.poster));
+    } else {
+      const el = embedFor(asset(v.src), asset(v.poster));
+      if (typeof el === "string") frame.innerHTML = el; else frame.appendChild(el);
+    }
     modal.hidden = false; document.body.style.overflow = "hidden";
+    // Arranca solo el reproductor que quedó dentro del modal (uno a la vez)
+    const media = $("video, audio", frame);
+    if (media) { const p = media.play(); if (p && p.catch) p.catch(() => {}); }
     $(".modal__x", modal).focus();
     track("video_play", { video: key });
   }
   function closeVideo() {
-    modal.hidden = true; frame.innerHTML = ""; document.body.style.overflow = "";
+    stopMedia(); modal.hidden = true; document.body.style.overflow = "";
     if (lastFocus) lastFocus.focus();
   }
   document.addEventListener("click", (e) => {
