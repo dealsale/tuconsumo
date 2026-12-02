@@ -223,7 +223,7 @@ p{margin:0}
 .hcard h3{position:relative;font-size:1.7rem;color:var(--navy)}
 .hcard p{position:relative;color:var(--muted)}
 .hcard--intro{width:clamp(320px,42vw,560px);padding:0;justify-content:flex-end}
-.hcard--intro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hcard--intro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
 .hcard__quote{position:relative;margin:auto 16px 16px;padding:18px 20px;border-radius:18px;background:#ffffffe6;backdrop-filter:blur(8px);color:var(--navy);font-size:1.05rem}
 .hcard__quote span{display:block;font-size:.85rem;color:var(--coral);font-weight:800;margin-top:6px}
 .hcard--accent{background:linear-gradient(150deg,var(--coral-2),var(--coral));border:0;color:#fff}
@@ -231,6 +231,17 @@ p{margin:0}
 .hcard--accent .hcard__n{color:#ffffff26}
 .hcard--accent .hcard__ic{background:#ffffff2a}
 .hcard--accent .btn{margin-top:auto;align-self:flex-start}
+/* Pasos con foto de Willy: la foto ocupa la parte de arriba de la tarjeta, el número va encima
+   y el ícono queda montado sobre el borde inferior de la foto */
+.hcard--img{--hp:30px}
+.hcard__media{position:relative;flex:none;margin:calc(var(--hp) * -1) calc(var(--hp) * -1) 0;height:clamp(150px,18vw,190px);overflow:hidden;background:#dfe8f6}
+.hcard__media img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:transform .6s var(--ease)}
+.hcard--img:hover .hcard__media img{transform:scale(1.05)}
+.hcard__media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b2f6d40,transparent 45%)}
+.hcard--img .hcard__n{z-index:1;top:2px;font-size:4.2rem;color:#fff;text-shadow:0 4px 18px #0b2f6d80}
+.hcard--img .hcard__ic{margin-top:-46px;border:4px solid #fff;box-shadow:0 10px 24px -10px #0b2f6d66;background:linear-gradient(135deg,#eaf1ff,#e3fbf9)}
+.hcard--accent.hcard--img .hcard__n{color:#fff}
+.hcard--accent.hcard--img .hcard__ic{background:var(--coral);border-color:#ffffff}
 .hcard--video{justify-content:center;background:linear-gradient(150deg,#eaf1ff,#fff)}
 .hcard--video .vcard{flex-direction:column;align-items:stretch;border:0;background:transparent;padding:0}
 .hcard--video .vcard__thumb{width:100%}
@@ -864,6 +875,10 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   .hcard__n{font-size:4.4rem}
   .hcard__ic{width:52px;height:52px;font-size:1.6rem;border-radius:16px}
   .hcard__quote{font-size:.92rem;padding:12px 14px}
+  .hcard--img{--hp:22px}
+  .hcard__media{height:clamp(110px,calc(100svh - 540px),150px)}
+  .hcard--img .hcard__n{font-size:3.2rem}
+  .hcard--img .hcard__ic{margin-top:-38px}
   .hero{padding-top:92px}
   .hero__title{font-size:clamp(2.3rem,5vw,4.2rem);margin:14px 0}
   .hero__stage{width:min(360px,100%)}
@@ -891,6 +906,8 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   .card{border-radius:22px}
   .hscroll__head{gap:12px}
   .hcard{padding:24px}
+  .hcard--img{--hp:24px}
+  .hcard__media{height:150px}
   .hcard h3{font-size:1.45rem}
   .calc__label output{font-size:1.25rem}
   .calc__total{font-size:clamp(2.3rem,12vw,3rem)}
