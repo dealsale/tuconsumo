@@ -32,8 +32,25 @@ Al cambiar CSS o JS, sube el número `?v=AAAAMMDD` de las etiquetas `<link>`/`<s
 (y el `?v=` de los audios en `config.js` si reemplazas un audio): así los navegadores descargan la versión nueva
 en lugar de usar la que tienen guardada.
 
-Es un sitio estático: se puede publicar tal cual en Netlify, Vercel, GitHub Pages, cPanel o
-cualquier hosting. Para probarlo localmente: `python3 -m http.server` y abrir http://localhost:8000.
+En Railway corre con `server.js` (Node 20+, sin dependencias): sirve las páginas y `assets/`, y atiende el
+chat de Willy. Para probarlo localmente: `node server.js` y abrir http://localhost:3000. Las páginas siguen
+funcionando en cualquier hosting estático; ahí simplemente no aparece el chat.
+
+## Chat de Willy (DeepSeek)
+
+Botón flotante abajo a la izquierda («Pregúntale a Willy») en `/` y `/proveedores/`. El navegador habla con
+`/api/willy` en `server.js`, y el servidor habla con DeepSeek: **la llave nunca llega al navegador**.
+
+| Variable en Railway | Obligatoria | Valor |
+|---|---|---|
+| `DEEPSEEK_API_KEY` | Sí | Llave de https://platform.deepseek.com/api_keys (empieza por `sk-`) |
+| `DEEPSEEK_MODEL` | No | `deepseek-flash` (por defecto, el más económico) o `deepseek-v4-pro` |
+| `WILLY_LIMITE_POR_IP` | No | Mensajes por persona cada 10 minutos (por defecto 20) |
+| `WILLY_LIMITE_DIARIO` | No | Tope de mensajes al día en todo el sitio, para controlar el gasto (por defecto 3000) |
+
+Mientras falte `DEEPSEEK_API_KEY`, el botón no se muestra. Lo que Willy sabe y cómo debe responder está en
+`willy/instrucciones.md` (no se publica): si cambian precios, reglas o contactos, actualízalo ahí.
+Archivos del chat: `assets/js/willy-chat.js` y `assets/css/willy-chat.css`.
 
 ## Recorrido
 

@@ -1,0 +1,82 @@
+/* ==========================================================================
+   TuConsumo · Chat de Willy (botón flotante, abajo a la izquierda)
+   Usa las variables de color de styles.css.
+   ========================================================================== */
+.wchat{--wc-z:140;font-family:var(--font,system-ui,sans-serif)}
+.wchat svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---- Botón flotante ---- */
+.wchat__fab{position:fixed;left:18px;bottom:18px;z-index:var(--wc-z);display:flex;align-items:center;gap:10px;padding:5px 18px 5px 5px;border:0;border-radius:999px;cursor:pointer;
+  background:linear-gradient(135deg,var(--blue-2,#2b6fe0),var(--navy,#0b2f6d));color:#fff;text-align:left;
+  box-shadow:0 14px 34px -10px #0b2f6d99,inset 0 0 0 1px #ffffff26;
+  transform:translateY(140%);opacity:0;transition:transform .55s var(--spring,ease),opacity .4s,box-shadow .25s}
+.wchat.is-ready .wchat__fab{transform:none;opacity:1}
+.wchat.is-ready .wchat__fab:hover{transform:translateY(-3px);box-shadow:0 20px 40px -12px #0b2f6dcc,inset 0 0 0 1px #ffffff40}
+.wchat__fab:focus-visible{outline:3px solid var(--sun,#ffc43d);outline-offset:3px}
+.wchat__fab-img{position:relative;flex:none;width:52px;height:52px;border-radius:50%;overflow:hidden;border:2.5px solid #fff;background:#cfe6f5}
+.wchat__fab-img img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.wchat__fab-txt{display:flex;flex-direction:column;font-weight:800;font-size:.95rem;line-height:1.15;letter-spacing:-.01em}
+.wchat__fab-txt small{font-size:.7rem;font-weight:700;opacity:.8;letter-spacing:.02em}
+.wchat__fab-ic{position:absolute;left:38px;top:-2px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--coral,#ff5b47);border:2px solid #fff;animation:wchatPing 2.4s ease-in-out infinite}
+.wchat__fab-ic svg{width:12px;height:12px;fill:#fff;stroke:none}
+.wchat.is-open .wchat__fab-ic{animation:none;opacity:0;transform:scale(.4);transition:.2s}
+@keyframes wchatPing{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+
+/* ---- Panel ---- */
+.wchat__panel{position:fixed;left:18px;bottom:88px;z-index:calc(var(--wc-z) + 1);display:flex;flex-direction:column;
+  width:min(390px,calc(100vw - 36px));height:min(580px,calc(100vh - 130px));height:min(580px,calc(100dvh - 130px));
+  background:#fff;border-radius:24px 24px 24px 8px;border:1px solid var(--line,#dfe8f6);overflow:hidden;
+  box-shadow:0 30px 70px -20px #0b2f6d80;transform-origin:bottom left;transform:scale(.85) translateY(16px);opacity:0;
+  transition:transform .35s var(--spring,ease),opacity .25s}
+.wchat.is-open .wchat__panel{transform:none;opacity:1}
+.wchat__panel[hidden]{display:none}
+
+.wchat__head{display:flex;align-items:center;gap:10px;padding:12px 10px 12px 14px;color:#fff;background:linear-gradient(135deg,var(--blue-2,#2b6fe0),var(--navy,#0b2f6d))}
+.wchat__head img{flex:none;width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:50% 12%;border:2px solid #fff;background:#cfe6f5}
+.wchat__head div{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.wchat__head b{font-size:1.02rem}
+.wchat__head small{font-size:.74rem;opacity:.85;display:flex;align-items:center;gap:6px}
+.wchat__head small i{width:8px;height:8px;border-radius:50%;background:var(--teal-2,#7ff0e6);box-shadow:0 0 0 3px #7ff0e633}
+.wchat__head button{flex:none;display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:#fff;cursor:pointer}
+.wchat__head button:hover{background:#ffffff22}
+.wchat__head .wchat__reset svg{width:18px;height:18px}
+
+.wchat__log{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px 14px 8px;display:flex;flex-direction:column;gap:10px;background:var(--paper,#f6f9ff)}
+.wchat__msg{max-width:86%;padding:10px 14px;border-radius:18px;font-size:.92rem;line-height:1.5;color:var(--ink,#14284a);overflow-wrap:anywhere}
+.wchat__msg p{margin:0}
+.wchat__msg p+p,.wchat__msg p+ul,.wchat__msg p+ol,.wchat__msg ul+p,.wchat__msg ol+p{margin-top:6px}
+.wchat__msg ul,.wchat__msg ol{margin:4px 0 0;padding-left:20px}
+.wchat__msg li+li{margin-top:2px}
+.wchat__msg a{color:var(--blue,#1554b8);font-weight:700}
+.wchat__msg--willy{align-self:flex-start;background:#fff;border:1px solid var(--line,#dfe8f6);border-bottom-left-radius:6px}
+.wchat__msg--yo{align-self:flex-end;background:linear-gradient(135deg,var(--blue-2,#2b6fe0),var(--blue,#1554b8));color:#fff;border-bottom-right-radius:6px;white-space:pre-wrap}
+.wchat__msg.is-error{border-color:#ffc9c0;background:#fff6f4}
+.wchat__msg.is-typing{display:flex;gap:5px;padding:14px 16px}
+.wchat__msg.is-typing span{width:7px;height:7px;border-radius:50%;background:var(--muted,#5d6f8b);animation:wchatDot 1.1s infinite}
+.wchat__msg.is-typing span:nth-child(2){animation-delay:.15s}
+.wchat__msg.is-typing span:nth-child(3){animation-delay:.3s}
+@keyframes wchatDot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-4px)}}
+
+.wchat__chips{display:flex;flex-wrap:wrap;gap:6px;padding:4px 14px 10px;background:var(--paper,#f6f9ff)}
+.wchat__chips[hidden]{display:none}
+.wchat__chips button{border:1px solid #c9d9f2;background:#fff;color:var(--blue,#1554b8);border-radius:999px;padding:7px 12px;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;transition:background .2s,border-color .2s}
+.wchat__chips button:hover{background:#eaf2ff;border-color:var(--blue-2,#2b6fe0)}
+
+.wchat__form{display:flex;align-items:flex-end;gap:8px;padding:10px 10px 6px 14px;border-top:1px solid var(--line,#dfe8f6);background:#fff}
+.wchat__form textarea{flex:1;resize:none;border:1.5px solid var(--line,#dfe8f6);border-radius:16px;padding:10px 12px;font:inherit;font-size:16px;line-height:1.35;color:var(--ink,#14284a);max-height:120px;outline:none;background:var(--paper,#f6f9ff)}
+.wchat__form textarea:focus{border-color:var(--blue-2,#2b6fe0);background:#fff}
+.wchat__form button{flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--coral-2,#ff8a5c),var(--coral,#ff5b47));box-shadow:0 8px 18px -8px #ff5b47aa;transition:transform .2s,opacity .2s}
+.wchat__form button:hover{transform:scale(1.06)}
+.wchat__form button:disabled{opacity:.5;cursor:default;transform:none}
+.wchat__note{margin:0;padding:0 14px 10px;font-size:.7rem;line-height:1.4;color:var(--muted,#5d6f8b);background:#fff}
+.wchat__note a{color:var(--blue,#1554b8);font-weight:700}
+
+/* ---- Móvil: botón redondo encima del CTA fijo; el panel ocupa la pantalla ---- */
+@media (max-width:640px){
+  .wchat__fab{left:10px;bottom:78px;padding:4px}
+  .wchat__fab-img{width:50px;height:50px}
+  .wchat__fab-txt{display:none}
+  .wchat__fab-ic{left:auto;right:-4px;top:-4px}
+  .wchat__panel{left:8px;right:8px;bottom:8px;width:auto;height:calc(100vh - 16px);height:calc(100dvh - 16px);border-radius:22px;z-index:320}
+  .wchat.is-open .wchat__fab{opacity:0;pointer-events:none}
+}

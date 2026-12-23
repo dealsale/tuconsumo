@@ -1,0 +1,13 @@
+{
+  "name": "tuconsumo-willy-landing",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Landing de campaña de TuConsumo con Willy y su chat (DeepSeek)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
